@@ -9975,53 +9975,6 @@
             alert('✅ Statistiques réinitialisées. Votre suivi repart de zéro.');
         }
 
-        function updateTrackingScreen() {
-            const usage = DataManager.getToolUsage();
-            const anxiety = DataManager.getAnxietyHistory();
-            
-            const totalSessions = countRealSessions(usage);
-            
-            const favTool = favoriteSessionTool(usage);
-            
-            // Dernier niveau relevé (pas la moyenne) : c'est ce que l'utilisateur
-            // vient de régler sur l'accueil, donc c'est ce qu'il s'attend à voir.
-            const avgAnxiety = anxiety.length > 0 ? anxiety[anxiety.length - 1].level : 0;
-            
-            // Série consécutive : jours avec au moins une vraie séance (pas une simple visite)
-            const today = new Date().toISOString().split('T')[0];
-            const uniqueDates = [...new Set(sessionEntries(usage).map(e =>
-                new Date(e.timestamp).toISOString().split('T')[0]
-            ))].sort().reverse();
-            
-            let streak = 0;
-            for (let i = 0; i < uniqueDates.length; i++) {
-                const expectedDate = new Date();
-                expectedDate.setDate(expectedDate.getDate() - i);
-                const expectedDateStr = expectedDate.toISOString().split('T')[0];
-                
-                if (uniqueDates[i] === expectedDateStr) {
-                    streak++;
-                } else {
-                    break;
-                }
-            }
-            
-            document.getElementById('total-sessions').textContent = totalSessions;
-            
-            const toolNames = {
-                'emdr': 'EMDR',
-                'breathing': 'Respiration',
-                'crisis': 'Mode Crise'
-            };
-            document.getElementById('favorite-tool').textContent = 
-                toolNames[favTool] || '-';
-            
-            document.getElementById('avg-anxiety').textContent = 
-                avgAnxiety > 0 ? avgAnxiety + '/10' : '-';
-            
-            document.getElementById('streak-days').textContent = streak;
-        }
-
         // Initialisation
         document.addEventListener('DOMContentLoaded', () => {
             // D'abord masquer TOUS les écrans
@@ -10155,8 +10108,15 @@
             }
             
             // Respiration
-            document.getElementById('breathing-start').addEventListener('click', startBreathing);
-            document.getElementById('breathing-stop').addEventListener('click', stopBreathing);
+            const breathingStartBtn = document.getElementById('breathing-start');
+            const breathingStopBtn = document.getElementById('breathing-stop');
+            
+            if (breathingStartBtn) {
+                breathingStartBtn.addEventListener('click', startBreathing);
+            }
+            if (breathingStopBtn) {
+                breathingStopBtn.addEventListener('click', stopBreathing);
+            }
             
             // Configuration SUD sliders
             setupSUDSliders();
@@ -11679,35 +11639,6 @@
             closeTCCModal();
         }
 
-        // Ajouter une entrée de réussite
-        function addSuccessEntry() {
-            const category = document.getElementById('success-category')?.value || '';
-            const description = document.getElementById('success-description')?.value || '';
-            
-            if (!category || !description) {
-                showNotification('Veuillez remplir tous les champs', 'warning');
-                return;
-            }
-            
-            const successData = {
-                date: new Date().toISOString(),
-                category: category,
-                description: description,
-                pride: window.currentPrideLevel || 3
-            };
-            
-            const saved = JSON.parse(localStorage.getItem('success-journal') || '[]');
-            saved.unshift(successData);
-            localStorage.setItem('success-journal', JSON.stringify(saved));
-            
-            showNotification('🏆 Réussite ajoutée !', 'success');
-            
-            // Réinitialiser le formulaire
-            document.getElementById('success-category').value = '';
-            document.getElementById('success-description').value = '';
-            setPrideLevel(3);
-        }
-
         // Définir le niveau de fierté
         window.currentPrideLevel = 3;
         function setPrideLevel(level) {
@@ -12926,19 +12857,6 @@
             }
         }
 
-        // Recommencer le plan
-        function resetExposurePlan() {
-            if (confirm('Voulez-vous vraiment recommencer votre plan d\'exposition depuis le début ?')) {
-                localStorage.removeItem('exposure-progress');
-                showNotification('🔄 Plan d\'exposition réinitialisé', 'success');
-                
-                setTimeout(() => {
-                    closeTCCModal();
-                    startPracticalExercises();
-                }, 500);
-            }
-        }
-
         // ============ INTÉGRATION GOOGLE AGENDA ============
 
         // Ajouter la mission à Google Agenda
@@ -13874,57 +13792,6 @@
             }, 300);
             
             console.log('✅ Journal vidé et interface actualisée');
-        }
-
-        // Mise à jour du suivi pour inclure TCC
-        function updateTrackingScreen() {
-            const usage = DataManager.getToolUsage();
-            const anxiety = DataManager.getAnxietyHistory();
-            
-            const totalSessions = countRealSessions(usage);
-            
-            const favTool = favoriteSessionTool(usage);
-            
-            // Dernier niveau relevé (pas la moyenne) : c'est ce que l'utilisateur
-            // vient de régler sur l'accueil, donc c'est ce qu'il s'attend à voir.
-            const avgAnxiety = anxiety.length > 0 ? anxiety[anxiety.length - 1].level : 0;
-            
-            // Série consécutive : jours avec au moins une vraie séance (pas une simple visite)
-            const today = new Date().toISOString().split('T')[0];
-            const uniqueDates = [...new Set(sessionEntries(usage).map(e =>
-                new Date(e.timestamp).toISOString().split('T')[0]
-            ))].sort().reverse();
-            
-            let streak = 0;
-            for (let i = 0; i < uniqueDates.length; i++) {
-                const expectedDate = new Date();
-                expectedDate.setDate(expectedDate.getDate() - i);
-                const expectedDateStr = expectedDate.toISOString().split('T')[0];
-                
-                if (uniqueDates[i] === expectedDateStr) {
-                    streak++;
-                } else {
-                    break;
-                }
-            }
-            
-            document.getElementById('total-sessions').textContent = totalSessions;
-            
-            const toolNames = {
-                'emdr': 'EMDR',
-                'breathing': 'Respiration',
-                'crisis': 'Mode Crise',
-                'tcc-thoughts': 'TCC Pensées',
-                'tcc-emotions': 'TCC Émotions',
-                'tcc-journal': 'Journal TCC'
-            };
-            document.getElementById('favorite-tool').textContent = 
-                toolNames[favTool] || '-';
-            
-            document.getElementById('avg-anxiety').textContent = 
-                avgAnxiety > 0 ? avgAnxiety + '/10' : '-';
-            
-            document.getElementById('streak-days').textContent = streak;
         }
 
         // ============ FIN FONCTIONS TCC ============
@@ -18825,8 +18692,10 @@ if (startBtn) {
 
                     const match = aiText.match(/REDIRECT:(\w+)/);
                     if (match && LIA_MODULES[match[1]]) {
-                        liaAddMsg('ai', aiText);
-                        setTimeout(function() { liaShowRedirect(match[1]); }, 1000);
+                        const liaMod = LIA_MODULES[match[1]];
+                        liaAddMsg('ai', aiText, [
+                            { key: match[1], icon: liaMod.icon, title: liaMod.title, sub: liaMod.desc }
+                        ]);
                     } else {
                         liaAddMsg('ai', aiText);
                     }
@@ -18844,9 +18713,9 @@ if (startBtn) {
                     var mod = LIA_MODULES[detected];
                     if (mod) {
                         liaAddMsg('ai',
-                            'Je ne peux pas me connecter en ce moment, mais j\'ai analysé votre message. Je vous recommande ce module :'
+                            'Je ne peux pas me connecter en ce moment, mais j\'ai analysé votre message. Je vous recommande ce module :',
+                            [ { key: detected, icon: mod.icon, title: mod.title, sub: mod.desc } ]
                         );
-                        setTimeout(function() { liaShowRedirect(detected); }, 800);
                     } else {
                         var fallbackCards = [
                             { key: 'crisis',    icon: '🚨', title: 'Mode Crise',          sub: 'Pour les urgences et paniques' },
