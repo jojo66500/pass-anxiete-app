@@ -6296,8 +6296,8 @@
             <div class="activation-card">
                 <div class="activation-header">
                     <h1>🌟 Pass Anxiété Pro</h1>
-                    <h2>Activation Carte Unique</h2>
-                    <p>Cette application nécessite votre carte physique exclusive</p>
+                    <h2>Activation du Pass Anxiété</h2>
+                    <p>Cette application nécessite votre code d'activation personnel, fourni avec votre carte ou votre achat en ligne.</p>
                 </div>
 
                 <div class="activation-content">
@@ -6342,7 +6342,7 @@
                     <div class="activation-info">
                         <h4>🛡️ Sécurité & Exclusivité</h4>
                         <ul>
-                            <li>✅ Chaque carte est unique et traçable</li>
+                            <li>✅ Chaque code est unique et personnel</li>
                             <li>✅ Protection contre le partage non autorisé</li>
                             <li>✅ Accès illimité à votre propriétaire uniquement</li>
                             <li>✅ Mise à jour automatique du contenu</li>
@@ -6350,7 +6350,7 @@
                     </div>
 
                     <div class="purchase-link">
-                        <p>Vous n'avez pas encore votre carte Pass Anxiété ?</p>
+                        <p>Vous n'avez pas encore votre Pass Anxiété ?</p>
                         <a href="https://www.hypnotarot.fr/" target="_blank" class="purchase-btn" onclick="trackPurchaseClick()">🛒 Commander sur HypnoTarot.fr</a>
                         <p style="font-size: 0.8rem; color: #888; margin-top: 10px;">
                             Carte livrée en France métropolitaine • Version webapp livrée par e-mail
@@ -9003,7 +9003,7 @@
                 if (data && data.valid) {
                     performActivation('code', inputCode);
                 } else {
-                    showError(errorDiv, '❌ Code invalide. Vérifiez votre carte physique.');
+                    showError(errorDiv, '❌ Code invalide. Vérifiez le code reçu avec votre carte ou par e-mail.');
                     logActivationAttempt('invalid_code', { attemptedCode: inputCode });
                     btn.disabled = false;
                     btn.textContent = '✨ Activer ✨';
@@ -9212,7 +9212,7 @@
 
         // Réactivation nécessaire
         function showReactivationNeeded() {
-            alert('⚠️ Réactivation requise\n\nVotre activation a expiré après 1 an.\nVeuillez réactiver votre carte pour continuer.');
+            alert('⚠️ Réactivation requise\n\nVotre activation a expiré après 1 an.\nVeuillez saisir à nouveau votre code d\'activation pour continuer.');
             localStorage.removeItem('passAnxiete_activated');
             localStorage.removeItem('passAnxiete_activation_code');
             localStorage.removeItem('passAnxiete_activation_date');
