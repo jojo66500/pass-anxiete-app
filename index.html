@@ -8937,9 +8937,9 @@
 
         // Les codes d'activation et les IDs NFC ne sont plus dans cette page :
         // ils sont vérifiés côté serveur, par la fonction Netlify
-        // https://pass-anxiete-lia.netlify.app/.netlify/functions/verify
+        // https://verificateur-codes.hypnotarot.workers.dev/verify
         // qui répond seulement oui ou non, sans jamais livrer la liste.
-        const VERIFY_URL = 'https://pass-anxiete-lia.netlify.app/.netlify/functions/verify';
+        const VERIFY_URL = 'https://verificateur-codes.hypnotarot.workers.dev/verify';
 
         // Vérifier l'activation au chargement
         function checkActivationStatus() {
