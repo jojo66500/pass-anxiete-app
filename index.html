@@ -18672,7 +18672,7 @@ if (startBtn) {
                     if (sendBtn) sendBtn.disabled = false;
                 }, 10000);
 
-                fetch('https://pass-anxiete-lia.netlify.app/.netlify/functions/gemini', {
+                fetch('https://lia-gemini.hypnotarot.workers.dev/', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ messages: liaHistory })
