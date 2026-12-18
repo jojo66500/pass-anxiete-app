@@ -59,7 +59,6 @@ Pour toute question technique ou commerciale :
 ## 📄 Licence
 
 © 2025 Pass Anxiété - Tous droits réservés  
-**Brevet FR2503190** déposé à l'INPI
 
 ---
 
